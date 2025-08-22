@@ -14,10 +14,10 @@
                     <span>{{cart|length}}</span>
                 </a>
             </div>
-            <div class="user-access">
-                <a href="#">Register</a>
-                <a href="#" class="in">Sign in</a>
-            </div>
+           <div class="user-access">
+                <a href="{% url 'login' %}">Register</a>
+                <a class="in" href="{% url 'login' %}">Sign in</a>
+          </div>
             <nav class="main-menu mobile-menu">
                 <ul>
                     <li><a class="" href=" {% url "home" %}">Home</a></li>
