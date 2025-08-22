@@ -1,0 +1,130 @@
+{% extends "../base.html" %}
+{% load static %}
+
+{% block title %} Cart Items {% endblock title %}
+
+{% block content %}
+
+<section class="page-add cart-page-add">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="page-breadcrumb">
+                    {%if cart%}
+                    <h2>Cart ({{cart|length}})</h2>
+                    {%endif%}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Page Add Section End -->
+
+<!-- Cart Page Section Begin -->
+ {%if cart%}
+<div class="cart-page">
+    <div class="container">
+        <div class="row py-2">
+             <div class="col-md-12">
+                {%if messages%}
+                {% include "../message.html" %}
+
+                {%endif%}
+
+                </div>
+
+            </div>
+            
+
+        <div class="cart-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="product-h">Product</th>
+                        <th>Price</th>
+                        <th class="quan">Quantity</th>
+                        <th>subtotal</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart %}
+                   <tr>
+                   <td class="product-col">
+                     <img style="height: 100px;" src="{{ item.product.thumbnail }}" alt="">
+                    <div class="p-title">
+                     <h5>{{ item.product.title }}</h5>
+                      </div>
+                     </td>
+                        <td class="price-col">${{ item.product.price|floatformat:"2" }}</td>
+                        <td class="quantity-col">
+                        <div  style="display: flex; align-items: center;">
+                            <!-- Minus button -->
+                            <a class ="text-decoration-none text-dark" href="?product_id={{ item.product.id }}&quantity=-1" style="padding: 5px 10px; border: 1px solid #ccc; cursor: pointer; user-select: none;">-</a>
+
+                            <!-- Quantity input (readonly) -->
+                            <input readonly type="text" value="{{ item.quantity }}" style="width: 40px; text-align: center; margin: 0 5px;"/>
+
+                            <!-- Plus button -->
+                            <a class ="text-decoration-none text-dark" href="?product_id={{ item.product.id }}&quantity=1" style="padding: 5px 10px; border: 1px solid #ccc; cursor: pointer; user-select: none;">+</a>
+                        </div>
+
+
+
+                        </td>
+                        <td class="total">${{ item.subtotal|floatformat:"0"|floatformat:"2" }}</td>
+                        <td class="product-close">
+                            <a class = "text-decoration-none text-dark" href="?product_id={{ item.product.id }}&quantity=-{{item.quantity}}">X</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+            </table>
+            <hr>
+            <h4 class="text-center">
+            <strong> Total = </strong>${{cart.total}}
+        </h4>
+
+        </div>
+    <div class="cart-btn">
+    <div class="row">
+        <div class="col-lg-6">
+             <form method="POST" action="{% url "add-coupon" %}">
+            {% csrf_token %}
+            <div  class="coupon-input">
+             <input name="coupon" type="text" placeholder="Enter coupon code">
+             </div>
+            </form>
+
+        </div>
+        <div class="col-lg-5 offset-lg-1 text-left text-lg-right">
+            <div class="site-btn clear-btn" style="display: inline-block; margin-right: 10px;">
+                <a class="text-decoration-none text-dark" href="?clear=true">
+                    Clear Cart
+                </a>
+            </div>
+            <div class="site-btn clear-btn" style="display: inline-block;">
+                <a class="text-decoration-none text-dark" href="#">
+                    Check Out
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+    </div>
+   
+
+
+</div>
+{%else%}
+ <div class='cart-page'>
+  <div class="container">
+    {% include "../no-cart.html" %}
+
+  </div>
+</div>
+{%endif%}
+
+{% endblock content %}
